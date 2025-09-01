@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <style>
+    main { max-width:1000px; margin:30px auto; padding:20px; background:#fff; border-radius:8px; }
+    h2 { margin-bottom:20px; }
+    .order-card {
+      border:1px solid #ddd;
+      border-radius:8px;
+      margin-bottom:20px;
+      padding:15px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.08);
+    }
+    .order-header { display:flex; justify-content:space-between; margin-bottom:10px; }
+    .order-header span { font-size:14px; color:#666; }
+    .order-product { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+    .order-product img { width:80px; height:80px; object-fit:contain; border:1px solid #ddd; border-radius:6px; }
+    .order-product-details h4 { margin:0; }
+    .tracking {
+      display:flex;
+      justify-content:space-between;
+      margin-top:10px;
+      position:relative;
+    }
+    .tracking::before {
+      content:'';
+      position:absolute;
+      top:50%;
+      left:0;
+      right:0;
+      height:4px;
+      background:#eee;
+      z-index:0;
+    }
+    .tracking-step {
+      text-align:center;
+      flex:1;
+      position:relative;
+      z-index:1;
+    }
+    .tracking-step .circle {
+      width:20px; height:20px;
+      margin:0 auto 5px;
+      border-radius:50%;
+      background:#ccc;
+    }
+    .tracking-step.active .circle { background:#28a745; }
+    .tracking-step p { font-size:12px; margin:0; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-bar">
+    <div class="nav-icon border"><a href="/"><div class="log"></div></a></div>
+    <div class="nav-home border"><a href="/" style="text-decoration:none;color:white;">Home</a></div>
+    <div class="nav-cart border"><a href="/cart" style="text-decoration:none;color:white;">Cart</a></div>
+  </div>
+</header>
+
+<main>
+  <h2>📦 My Orders</h2>
+
+  {% if orders %}
+    {% for order in orders %}
+    <div class="order-card">
+      <div class="order-header">
+        <span>Order ID: {{ order.id }}</span>
+        <span>Placed on {{ order.created_at.strftime("%d %b %Y") }}</span>
+      </div>
+      {% for item in order.items %}
+      <div class="order-product">
+        <img src="{{ item.product.image or '/static/images/placeholder.png' }}" alt="{{ item.product.title }}">
+        <div class="order-product-details">
+          <h4>{{ item.product.title }}</h4>
+          <p>Qty: {{ item.quantity }} | ₹ {{ '%.2f'|format(item.product.price) }}</p>
+        </div>
+      </div>
+      {% endfor %}
+
+      <div class="tracking">
+        <div class="tracking-step {% if order.status in ['placed','shipped','out','delivered'] %}active{% endif %}">
+          <div class="circle"></div>
+          <p>Placed</p>
+        </div>
+        <div class="tracking-step {% if order.status in ['shipped','out','delivered'] %}active{% endif %}">
+          <div class="circle"></div>
+          <p>Shipped</p>
+        </div>
+        <div class="tracking-step {% if order.status in ['out','delivered'] %}active{% endif %}">
+          <div class="circle"></div>
+          <p>Out for Delivery</p>
+        </div>
+        <div class="tracking-step {% if order.status == 'delivered' %}active{% endif %}">
+          <div class="circle"></div>
+          <p>Delivered</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p>No orders yet. <a href="/">Start shopping</a>!</p>
+  {% endif %}
+</main>
+
+<footer style="margin-top:2rem;">
+  <p class="since">© 1996-2024, Amazon.com, Inc. or its affiliates</p>
+</footer>
+</body>
+</html>

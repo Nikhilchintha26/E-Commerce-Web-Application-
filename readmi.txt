@@ -1,0 +1,43 @@
+
+..................................................................................................................................
+
+Open Command Prompt (not PowerShell):
+
+Press Win + R
+
+Type cmd → hit Enter
+
+Navigate to your project folder:
+
+cd C:\Users\saich\Downloads\E-Commerce
+
+
+Activate venv:
+
+venv\Scripts\activate.bat
+
+
+If successful, your prompt will look like:
+
+(venv) C:\Users\saich\Downloads\amazon_flask_backend>
+
+
+Install dependencies:
+
+pip install flask flask_sqlalchemy mysqlclient
+
+Flask==3.0.3
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.32
+Werkzeug==3.0.4
+requests==2.32.3
+
+
+pip install -r requirements.txt
+
+
+
+Start the Flask server:
+
+python app.py

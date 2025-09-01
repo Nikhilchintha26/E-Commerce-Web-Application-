@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin - Stock & Users</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <style>
+    main {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    h1 {
+      margin-bottom: 10px;
+      color: #222;
+    }
+    h2 {
+      margin-top: 25px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #eee;
+      color: #444;
+    }
+    .admin-actions {
+      display: flex;
+      gap: 12px;
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+    .admin-btn {
+      padding: 8px 14px;
+      background: #0073e6;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      transition: background 0.2s;
+    }
+    .admin-btn:hover { background: #005bb5; }
+    .form-row {
+      margin: 10px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .form-row input {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      flex: 1;
+      min-width: 150px;
+    }
+    pre {
+      background: #f9f9f9;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-bar">
+    <div class="nav-icon border"><a href="/"><div class="log"></div></a></div>
+    <div class="nav-home border"><a href="/" style="text-decoration:none;color:white;">Home</a></div>
+    <div class="nav-cart border"><a href="/cart" style="text-decoration:none;color:white;">Cart</a></div>
+  </div>
+</header>
+
+<main>
+  <h1>⚙️ Admin Dashboard</h1>
+
+  <div class="admin-actions">
+    <button type="button" class="admin-btn" onclick="loadStock()">📦 View Stock</button>
+    <button type="button" class="admin-btn" onclick="loadUsers()">👥 View Users</button>
+    <a href="/" class="admin-btn">🏠 Back to Home</a>
+  </div>
+
+  <h2>Stock Management</h2>
+  <div class="form-row">
+    <input id="pid" type="number" placeholder="External Product ID" />
+    <input id="qty" type="number" placeholder="Stock Qty" />
+    <label><input id="active" type="checkbox" checked /> Active</label>
+    <button type="button" class="admin-btn" id="save">Save</button>
+  </div>
+  <pre id="rows">Click "📦 View Stock" to load data...</pre>
+
+  <h2>Registered Users</h2>
+  <pre id="users">Click "👥 View Users" to load data...</pre>
+</main>
+
+<script>
+async function loadStock(){
+  try {
+    const r = await fetch('/api/admin/stock');
+    if (!r.ok) throw new Error("Failed to fetch stock");
+    const j = await r.json();
+    document.getElementById('rows').textContent = JSON.stringify(j, null, 2);
+  } catch (err) {
+    alert("Error loading stock: " + err.message);
+  }
+}
+
+async function loadUsers(){
+  try {
+    const r = await fetch('/api/admin/users');
+    if (!r.ok) throw new Error("Failed to fetch users");
+    const j = await r.json();
+    document.getElementById('users').textContent = JSON.stringify(j, null, 2);
+  } catch (err) {
+    alert("Error loading users: " + err.message);
+  }
+}
+
+document.getElementById('save').addEventListener('click', async ()=>{
+  const body = {
+    product_external_id: Number(document.getElementById('pid').value),
+    stock_qty: Number(document.getElementById('qty').value),
+    active: document.getElementById('active').checked
+  };
+  try {
+    const r = await fetch('/api/admin/stock', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    });
+    if(r.ok){ 
+      alert('Saved'); 
+      loadStock(); 
+    } else {
+      const err = await r.json().catch(()=>({}));
+      alert('Save failed: ' + (err.error || r.status));
+    }
+  } catch (err) {
+    alert("Network error: " + err.message);
+  }
+});
+</script>
+</body>
+</html>

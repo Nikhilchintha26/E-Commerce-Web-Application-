@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Cart - Amazon</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="nav-bar">
+      <div class="nav-icon border">
+        <a href="/"><div class="log"></div></a>
+      </div>
+
+      <div style="flex:1; padding-left:1rem; color:white;">
+        <h2 style="margin:0; font-weight:600;">Your Shopping Cart</h2>
+      </div>
+
+      <div class="nav-cart border">
+        <a href="/cart" style="display:flex; align-items:center; text-decoration:none; color:white;">
+          <div id="cart-logo"><i class="fa-solid fa-cart-shopping"></i></div>
+          <p id="cart">Cart</p>
+        </a>
+      </div>
+    </div>
+    <div style="text-align:center; margin:20px;">
+      <a href="/" class="nav-btn">⬅ Back to Home</a>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main style="padding: 1.2rem 1rem;">
+    <div id="cart-summary" style="max-width:1200px; margin:0 auto;">
+      <!-- Cart items dynamically injected here -->
+      <div class="items" id="cart-items"></div>
+
+      <!-- Total & checkout -->
+      <div id="cart-total" style="max-width:1200px; margin:20px auto; text-align:right;">
+        <div class="cart-total-bar">
+          <span id="grand-total"></span>
+          <button id="checkout-btn" class="nav-btn">Proceed to Checkout</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer (consistent with index.html) -->
+  <footer>
+    <div class="foot-pannal1">Back to top</div>
+    <div class="foot-pannal2">
+      <div class="pannal2-bax">
+        <p class="pannal2-head">Get to Know Us</p>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press Releases</a>
+        <a href="#">Amazon Science</a>
+      </div>
+      <div class="pannal2-bax">
+        <p class="pannal2-head">Connect with Us</p>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+      <div class="pannal2-bax">
+        <p class="pannal2-head">Make Money with Us</p>
+        <a href="#">Sell on Amazon</a>
+        <a href="#">Protect and Build Your Brand</a>
+        <a href="#">Amazon Global Selling</a>
+      </div>
+      <div class="pannal2-bax">
+        <p class="pannal2-head">Let Us Help You</p>
+        <a href="#">Your Account</a>
+        <a href="#">Returns Centre</a>
+        <a href="#">Help</a>
+      </div>
+    </div>
+    <div class="pannal4">
+      <div class="polocy">
+        <a href="#">Conditions of Use</a>
+        <a href="#">Privacy Notice</a>
+        <a href="#">Your Ads Privacy Choices</a>
+      </div>
+      <p class="since">© 1996-2024, Amazon.com, Inc. or its affiliates</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/cart.js"></script>
+</body>
+</html>
